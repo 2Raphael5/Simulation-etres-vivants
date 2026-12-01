@@ -9,6 +9,9 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Simulation_etre_vivant.Class.Entite;
 using Simulation_etre_vivant.Class.Input;
+/*
+ * Description: Ce fichier contient la classe Game1 qui contient l'affichage et la logique principale de la simulation.
+ */
 
 public enum GameState
 {
@@ -68,10 +71,10 @@ namespace Simulation_etre_vivant
             normalPlant = new Plant("Plant", 500, normalPlantPixel, 1000f);
 
             PixelGeneric normalHerbivorePixel = new PixelGeneric(new Vector2(0, 0), Color.White);
-            normalHerbivore = new Herbivore("Lapin", 500, normalHerbivorePixel, 20, 100f, 0, 2);
+            normalHerbivore = new Herbivore("Lapin", 500, normalHerbivorePixel, 20, 100f, 0, 2, 250);
 
             PixelGeneric normalCarnivorePixel = new PixelGeneric(new Vector2(0, 0), Color.Orange);
-            normalCarnivore = new Carnivore("Renard", 750, normalCarnivorePixel, 10, 100f, 0, 1);
+            normalCarnivore = new Carnivore("Renard", 750, normalCarnivorePixel, 10, 100f, 0, 1, 250);
 
 
             PixelGeneric normalRockPixel = new PixelGeneric(new Vector2(0, 0), Color.DarkSlateGray);
@@ -321,10 +324,11 @@ namespace Simulation_etre_vivant
                         RemoveBeing((LivingBeing)occupant);
                         MoveAnimal(animal, from, next);
                     }
-                    else if (occupant.GetType() == animal.GetType() && animal.NbChild < animal.NbMaxChild)
+                    else if (occupant.GetType() == animal.GetType() && animal.NbChild < animal.NbMaxChild && animal.ChildTimer > animal.TimerBeforeNextChild)
                     {
                         if (TryFindFreeNeighbor(from, out Point childCell))
                         {
+                            animal.ChildTimer = 0;
                             animal.NbChild++;
                             LivingBeing child = template.Clone(CellToPosition(childCell));
                             grid[childCell] = child;
@@ -416,21 +420,41 @@ namespace Simulation_etre_vivant
 
         #region Helpers
 
+        /// <summary>
+        /// Convertie une position en emplacement dans la grille
+        /// </summary>
+        /// <param name="pos"></param>
+        /// <returns></returns>
         private Point ToCell(Vector2 pos)
         {
             return new Point((int)pos.X / CellSize, (int)pos.Y / CellSize);
         }
 
+        /// <summary>
+        /// Convertie un emplacement de grille en position
+        /// </summary>
+        /// <param name="cell"></param>
+        /// <returns></returns>
         private Vector2 CellToPosition(Point cell)
         {
             return new Vector2(cell.X * CellSize, cell.Y * CellSize);
         }
 
+        /// <summary>
+        /// Vérifie si une céllule ce trouve dans la porté
+        /// </summary>
+        /// <param name="cell"></param>
+        /// <returns></returns>
         private bool InBounds(Point cell)
         {
             return cell.X >= 0 && cell.Y >= 0 && cell.X * CellSize < Window.ClientBounds.Width && cell.Y * CellSize < Window.ClientBounds.Height;
         }
 
+        /// <summary>
+        /// Vérifie si la céllule est occupé
+        /// </summary>
+        /// <param name="cell"></param>
+        /// <returns></returns>
         private bool IsFree(Point cell)
         {
             return !grid.TryGetValue(cell, out Block b) || b == null;
@@ -444,6 +468,12 @@ namespace Simulation_etre_vivant
             return Math.Max(Math.Abs(a.X - b.X), Math.Abs(a.Y - b.Y));
         }
 
+        /// <summary>
+        /// Renvoie la distance entre 2 case
+        /// </summary>
+        /// <param name="a"></param>
+        /// <param name="b"></param>
+        /// <returns></returns>
         private int DistanceSquared(Point a, Point b)
         {
             int dx = a.X - b.X;
@@ -538,6 +568,10 @@ namespace Simulation_etre_vivant
 
         #region Draw
 
+        /// <summary>
+        /// Choisis une méthode Draw en fonction de l'état de la simulation
+        /// </summary>
+        /// <param name="gameTime"></param>
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.Gray);
@@ -558,12 +592,19 @@ namespace Simulation_etre_vivant
             _spriteBatch.End();
         }
 
+        /// <summary>
+        /// Déssine le menu
+        /// </summary>
         private void DrawMenu()
         {
             Vector2 textSize = _font.MeasureString("Play");
             _mainMenu.Draw(_spriteBatch, _font, new Vector2((_graphics.PreferredBackBufferWidth - textSize.X) / 2f, (_graphics.PreferredBackBufferHeight - textSize.Y) / 2f));
         }
 
+        /// <summary>
+        /// Déssine l'espace de simulation
+        /// </summary>
+        /// <param name="_spriteBatch"></param>
         private void DrawPlaying(SpriteBatch _spriteBatch)
         {
             foreach (Block being in allLivingBeing)
@@ -583,6 +624,9 @@ namespace Simulation_etre_vivant
 
         #endregion
 
+        /// <summary>
+        /// Réinitialise la simulation
+        /// </summary>
         private void ResetSimulation()
         {
             allLivingBeing.Clear();

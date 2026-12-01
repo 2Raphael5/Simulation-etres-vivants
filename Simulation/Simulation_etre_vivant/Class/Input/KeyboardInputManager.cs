@@ -1,6 +1,10 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 namespace Class.Input;
+
+/*
+ * Description: Fichier contenant la classe gérand les touches du claviers
+ */
 public class KeyboardInputManager
 {
     private KeyboardState _previous = new KeyboardState();

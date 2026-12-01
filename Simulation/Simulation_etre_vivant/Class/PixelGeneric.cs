@@ -2,6 +2,10 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
+/*
+ * Description: Fichier contenant la classe PixelGeneric
+ */
+
 namespace Class
 {
     public class PixelGeneric

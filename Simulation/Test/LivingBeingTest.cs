@@ -1,6 +1,9 @@
 using Class.Entite;
 using Class;
 using Microsoft.Xna.Framework;
+/*
+ * Description: Ce fichier contient la classe Test de la classe LivingBeing
+ */
 
 namespace Test;
 

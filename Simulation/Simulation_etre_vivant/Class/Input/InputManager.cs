@@ -2,6 +2,9 @@
 using Class.Input;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
+/*
+ * Description: Fichier contenant la classe permettant de gérer le bindings des touches
+ */
 
 namespace Class
 {

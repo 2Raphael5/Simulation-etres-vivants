@@ -1,6 +1,9 @@
 ﻿using Class;
 using Class.Entite;
 using Microsoft.Xna.Framework;
+/*
+ * Description: Ce fichier contient la classe Test de la classe Plant
+ */
 namespace Test
 {
     [TestClass]

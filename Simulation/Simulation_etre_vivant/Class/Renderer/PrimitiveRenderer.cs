@@ -2,6 +2,10 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
+/*
+ * Description: Fichier contenant la classe permettant de déssiner
+ */
+
 namespace Class.Renderer
 {
     public static class PrimitiveRenderer

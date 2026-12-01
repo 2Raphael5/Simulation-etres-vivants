@@ -1,4 +1,7 @@
-﻿namespace Class
+﻿/*
+ * Description: Fichier contenant la classe qui gère les états de la simulation
+ */
+namespace Class
 {
     public static class GameStateManager
     {

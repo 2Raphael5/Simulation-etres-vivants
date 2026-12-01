@@ -2,6 +2,9 @@
 using Class.Entite;
 using Microsoft.Xna.Framework;
 using Simulation_etre_vivant.Class.Entite;
+/*
+ * Description: Ce fichier contient la classe Test de la classe Carnivore
+ */
 namespace Test
 {
     [TestClass]

@@ -1,4 +1,7 @@
-﻿namespace Class
+﻿/*
+ * Description: Ce fichier contient toutes les actions possibles
+ */
+namespace Class
 {
     public enum InputAction
     {

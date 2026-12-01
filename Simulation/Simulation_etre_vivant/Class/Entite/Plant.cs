@@ -1,4 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
+/*
+ * Ce fichier contient la classe Plant
+ */
 
 namespace Class.Entite
 {
@@ -9,6 +12,11 @@ namespace Class.Entite
             Timer = time;
         }
 
+        /// <summary>
+        /// Renvoie une nouvelle instance de la plante
+        /// </summary>
+        /// <param name="position"></param>
+        /// <returns></returns>
         public override LivingBeing Clone(Vector2 position)
         {
             return new Plant(Name, Life, new PixelGeneric(position, Pixel.Color), (int)TimeBeforeAction);

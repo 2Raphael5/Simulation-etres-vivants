@@ -2,6 +2,10 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 
+/*
+ * Description: Fichier contenant la classe qui gère la sours
+ */
+
 namespace Simulation_etre_vivant.Class.Input
 {
     public class MouseInputManager

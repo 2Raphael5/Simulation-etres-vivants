@@ -15,7 +15,7 @@
 \contentsline {section}{\numberline {4}Tests et validation}{9}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Test fonctionnels}{9}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}Test unitaires}{9}{subsection.4.2}%
-\contentsline {section}{\numberline {5}Bilan technique}{10}{section.5}%
-\contentsline {subsection}{\numberline {5.1}État final}{10}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Principales limites connues}{10}{subsection.5.2}%
+\contentsline {section}{\numberline {5}Bilan technique}{9}{section.5}%
+\contentsline {subsection}{\numberline {5.1}État final}{9}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Principales limites connues}{9}{subsection.5.2}%
 \contentsline {subsection}{\numberline {5.3}Améliorations pottentiel}{10}{subsection.5.3}%
