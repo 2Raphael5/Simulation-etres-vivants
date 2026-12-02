@@ -11,6 +11,10 @@ namespace Class
         private readonly string[] _options = { "Play", "Quit" };
         private int _selectedIndex = 0;
         public int SelectedIndex => _selectedIndex;
+        /// <summary>
+        /// Affiche en sélectionné l'élément du menu qui l'est
+        /// </summary>
+        /// <param name="_inputAction"></param>
         public void Update(InputManager _inputAction)
         {
             if (_inputAction.IsJustPressed(InputAction.MoveUp))
@@ -30,10 +34,23 @@ namespace Class
                 }
             }
         }
+
+        /// <summary>
+        /// Vérifie si l'utilisateur à appuyé sur la touche "confirmer"
+        /// </summary>
+        /// <param name="_input"></param>
+        /// <returns></returns>
         public bool IsConfirmed(InputManager _input)
         {
             return _input.IsJustPressed(InputAction.Confirm);
         }
+
+        /// <summary>
+        /// Déssine l'écran d'accueil
+        /// </summary>
+        /// <param name="spriteBatch"></param>
+        /// <param name="font"></param>
+        /// <param name="startPosition"></param>
         public void Draw(SpriteBatch spriteBatch, SpriteFont font, Vector2 startPosition)
         {
             for (int i = 0; i < _options.Length; i++)

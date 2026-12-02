@@ -349,7 +349,7 @@ namespace Simulation_etre_vivant
 
         /// <summary>
         /// Choisit la case voisine libre qui éloigne le plus de la menace.
-        /// Retourne false si aucune case ne permet de s'éloigner (animal acculé).
+        /// Retourne false si aucune case ne permet de s'éloigner.
         /// </summary>
         private bool TryFleeStep(Point from, Point threat, out Point result)
         {

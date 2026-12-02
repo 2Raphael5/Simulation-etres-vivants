@@ -38,6 +38,10 @@ namespace Class
         private GamePadState _previousGamePad;
         private GamePadState _currentGamePad;
         private const float StickDeadzone = 0.0000025f;
+        /// <summary>
+        /// Enregistre les dernière actions du joueur
+        /// </summary>
+        /// <param name="gameTime"></param>
         public void Update(GameTime gameTime)
         {
             _keyboard.Update(gameTime, Keyboard.GetState());
@@ -45,6 +49,12 @@ namespace Class
             _currentGamePad = GamePad.GetState(PlayerIndex.One);
 
         }
+
+        /// <summary>
+        /// Vérifie si un bouton d'action est appuyé
+        /// </summary>
+        /// <param name="action"></param>
+        /// <returns></returns>
         public bool IsDown(InputAction action)
         {
             if (_keyMap.TryGetValue(action, out Keys key) && _keyboard.IsDown(key))
@@ -57,6 +67,12 @@ namespace Class
             }
             return IsDirectionActive(action, _currentGamePad.ThumbSticks.Left);
         }
+
+        /// <summary>
+        /// Vérifie si un bouton d'action est préssé
+        /// </summary>
+        /// <param name="action"></param>
+        /// <returns></returns>
         public bool IsJustPressed(InputAction action)
         {
             if (_keyMap.TryGetValue(action, out Keys key) && _keyboard.IsJustPressed(key))
@@ -76,6 +92,13 @@ namespace Class
             bool isDirectionActive = IsDirectionActive(action, _currentGamePad.ThumbSticks.Left);
             return isDirectionActive && !wasDirectionActive;
         }
+
+        /// <summary>
+        /// Vérifie si une manette est connecté
+        /// </summary>
+        /// <param name="action"></param>
+        /// <param name="stick"></param>
+        /// <returns></returns>
         private bool IsDirectionActive(InputAction action, Vector2 stick)
         {
             return action switch

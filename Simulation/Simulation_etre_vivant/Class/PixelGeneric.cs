@@ -23,6 +23,11 @@ namespace Class
             OriginalColor = color;
         }
 
+        /// <summary>
+        /// Déssine un rectangle
+        /// </summary>
+        /// <param name="spriteBatch"></param>
+        /// <param name="thickness"></param>
         public void DrawRectangle(SpriteBatch spriteBatch, int thickness = 10)
         {
             Rectangle rect = new((int)Position.X, (int)Position.Y, Width, Height);

@@ -6,13 +6,13 @@ namespace Class
     public static class GameStateManager
     {
         public static GameState CurrentState { get; private set; }
+        /// <summary>
+        /// Change l'état actuel de la simulation
+        /// </summary>
+        /// <param name="newState"></param>
         public static void ChangeState(GameState newState)
         {
             CurrentState = newState;
-        }
-        public static bool Is(GameState state)
-        {
-            return CurrentState == state;
         }
     }
 }

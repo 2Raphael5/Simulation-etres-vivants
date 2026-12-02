@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 
 /*
- * Description: Fichier contenant la classe qui gère la sours
+ * Description: Fichier contenant la classe qui gère la souris
  */
 
 namespace Simulation_etre_vivant.Class.Input
@@ -14,6 +14,12 @@ namespace Simulation_etre_vivant.Class.Input
         MouseState _current;
 
         Vector2 Position;
+
+        /// <summary>
+        /// Enregistre les dernière actions du joueur
+        /// </summary>
+        /// <param name="gameTime"></param>
+        /// <param name="currentState"></param>
         public void Update(GameTime gameTime, MouseState currentState)
         {
             _previous = _current;
@@ -21,25 +27,11 @@ namespace Simulation_etre_vivant.Class.Input
             Position.X = _current.X;
             Position.Y = _current.Y;
         }
-        public bool IsOn(PixelGeneric _pixelgeneric)
-        {
-            Rectangle rect = new((int)_pixelgeneric.Position.X, (int)_pixelgeneric.Position.Y, _pixelgeneric.Width, _pixelgeneric.Height);
-            if (rect.Intersects(new Rectangle((int)Position.X, (int)Position.Y, 1, 1)))
-            {
-                return true;
-            }
-            return false;
-        }
 
-        public bool LeftMouseUp()
-        {
-            if (_current.LeftButton == ButtonState.Released && _previous != _current)
-            {
-                return true;
-            }
-            return false;
-        }
-
+        /// <summary>
+        /// Vérifie si le clique gauche de la souris est appuyé
+        /// </summary>
+        /// <returns></returns>
         public bool LeftMouseDown()
         {
             if (_current.LeftButton == ButtonState.Pressed)
@@ -49,6 +41,10 @@ namespace Simulation_etre_vivant.Class.Input
             return false;
         }
 
+        /// <summary>
+        /// Retourne la position de la souris
+        /// </summary>
+        /// <returns></returns>
         public Vector2 GetMousePosition()
         {
             return new Vector2(Position.X, Position.Y);
