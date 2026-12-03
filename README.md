@@ -10,7 +10,7 @@ Ce projet permet de simuler le cycle de vie d'espèces animals ainsi que la cha�
 
 ## Installation
 1. Télécharger le projet
-2. Ouvrer les terminal et dans le projet, entrer ceci:
+2. Ouvrer le terminal et dans le projet, entrer ceci:
 ```` bash
 dotnet tool restore
 dotnet build
