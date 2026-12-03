@@ -1,0 +1,168 @@
+\documentclass[10pt,a4paper]{article}
+
+%-------------------------------------------------------------------------------------
+% CONFIGURATION GLOBALE DU TEMPLATE
+%
+% Ce fichier charge :
+%   - les packages LaTeX nécessaires
+%   - la mise en page
+%   - les styles de code (PHP, C#, SQL, etc.)
+%   - les en-têtes et pieds de page
+% NE PAS MODIFIER ce fichier.
+%-------------------------------------------------------------------------------------
+\input{includes/_config_base.tex}
+
+
+%=====================================================================================
+% CONFIGURATION DU DOCUMENT
+%
+% Cette section doit être adaptée pour chaque document.
+% Vous devez modifier ces champs pour personnaliser leur travail.
+%=====================================================================================
+\DocSetup{
+	%---------------------------------------------------------------------------------
+	% INFORMATIONS SUR L'AUTEUR
+	%---------------------------------------------------------------------------------
+	author   = {Raphaël Ahimon},          % Nom de l'auteur du document
+	email    = {raphael.ahmn@eduge.ch},% Email de contact
+	%---------------------------------------------------------------------------------
+	% TITRE DU DOCUMENT
+	%---------------------------------------------------------------------------------
+	title    = {Code Source},  % Titre principal
+	subtitle = {Simulation êtres vivants},                   % Sous-titre du document
+	% Domaine / module (affiché dans l'en-tête)
+	% Exemple : C#, PHP, SQL, MonoGame, TPI, etc.
+	domaine  = {MonoGame},
+	% Année scolaire ou projet
+	year     = {2026 -- 2027},
+	%---------------------------------------------------------------------------------
+	% ÉLÉMENTS GRAPHIQUES
+	%---------------------------------------------------------------------------------
+	% Logo affiché sur la page de garde
+	% Laisser {} si aucun logo n'est nécessaire
+	logo = {monogame_logo},
+	%---------------------------------------------------------------------------------
+	% MÉTADONNÉES DU DOCUMENT
+	%---------------------------------------------------------------------------------
+	% Mots clés utilisés dans les métadonnées du PDF
+	keywords = {mots clefs},
+	%---------------------------------------------------------------------------------
+	% CONFIGURATION INTERNE DU TEMPLATE
+	%---------------------------------------------------------------------------------
+	% Chemin de base pour les fichiers sources affichés dans le document
+	% Exemple :
+	%   soluce/Projet/Program.cs
+	embedsourcebasepath = {soluce},
+	%---------------------------------------------------------------------------------
+	% CONFIGURATION DES EN-TÊTES ET PIEDS DE PAGE
+	%
+	% Les six zones suivantes contrôlent l'affichage dans les marges du document.
+	%
+	%   Header : gauche / centre / droite
+	%   Footer : gauche / centre / droite
+	%---------------------------------------------------------------------------------
+	header-left   = {\footnotesize\textbf{\DocDomaine}},   % ex : "C#", "PHP", "SQL"
+	header-center = {\footnotesize\DocTitle},              % titre du document
+	header-right  = {\tiny\nouppercase{\rightmark}},       % section courante
+	footer-left   = {\tiny\DocEmail},                      % email de contact
+	footer-center = {\tiny document généré le \DTMnow},    % date automatique
+	footer-right  = {\scriptsize Page~\thepage~/~\pageref{LastPage}} % pagination
+}
+
+
+%-------------------------------------------------------------------------------------
+% DÉBUT DU DOCUMENT
+%-------------------------------------------------------------------------------------
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	urlcolor=blue
+}
+
+\begin{document}
+	
+	\include{includes/_titlepage.tex}
+	
+	\tableofcontents
+	
+	\newpage
+	\section{Code Source du projet}
+	\lstset{style=csharp}		
+	\subsection{Projet principale}
+	\textbf{Game1}\\
+	\lstinputlisting[caption=Game1.cs]{../Simulation/Simulation_etre_vivant/Game1.cs}
+	
+	\textbf{GameStateManager}\\
+	\lstinputlisting[caption=GameStateManager.cs]{../Simulation/Simulation_etre_vivant/Class/GameStateManager.cs}
+	
+	\textbf{PixelGeneric}\\
+	\lstinputlisting[caption=PixelGeneric.cs]{../Simulation/Simulation_etre_vivant/Class/PixelGeneric.cs}
+	
+	\subsubsection{Class}
+	
+	\textbf{Block}\\
+	\lstinputlisting[caption=Block.cs]{../Simulation/Simulation_etre_vivant/Class/Entite/Block.cs}
+	
+	\textbf{LivingBeing}\\
+	\lstinputlisting[caption=LivingBeing.cs]{../Simulation/Simulation_etre_vivant/Class/Entite/LivingBeing.cs}
+	
+	
+	\textbf{Plant}\\
+	\lstinputlisting[caption=Plant.cs]{../Simulation/Simulation_etre_vivant/Class/Entite/Plant.cs}
+	
+	\textbf{Animal}\\
+	\lstinputlisting[caption=Animal.cs]{../Simulation/Simulation_etre_vivant/Class/Entite/Animal.cs}
+	
+	\textbf{Carnivore}\\
+	\lstinputlisting[caption=Carnivore.cs]{../Simulation/Simulation_etre_vivant/Class/Entite/Carnivore.cs}
+	
+	\textbf{Herbivore}\\
+	\lstinputlisting[caption=Herbivore.cs]{../Simulation/Simulation_etre_vivant/Class/Entite/Herbivore.cs}
+	
+	
+		
+	\subsubsection{Input}
+	\textbf{InputAction}\\
+	\lstinputlisting[caption=InputAction.cs]{../Simulation/Simulation_etre_vivant/Class/Input/InputAction.cs}
+	
+	\textbf{InputManager}\\
+	\lstinputlisting[caption=InputManager.cs]{../Simulation/Simulation_etre_vivant/Class/Input/InputManager.cs}
+	
+	\textbf{KeyboardInputManager}\\
+	\lstinputlisting[caption=KeyboardInputManager.cs]{../Simulation/Simulation_etre_vivant/Class/Input/KeyboardInputManager.cs}
+	
+	\textbf{MouseInputManager}\\
+	\lstinputlisting[caption=MouseInputManager.cs]{../Simulation/Simulation_etre_vivant/Class/Input/MouseInputManager.cs}
+	
+	
+	\subsubsection{Menu}
+	\textbf{Hud}\\
+	\lstinputlisting[caption=Hud.cs]{../Simulation/Simulation_etre_vivant/Class/Menu/Hud.cs}
+	
+	\textbf{MainMenu}\\
+	\lstinputlisting[caption=MainMenu.cs]{../Simulation/Simulation_etre_vivant/Class/Menu/MainMenu.cs}
+	
+	
+	\subsubsection{Renderer}
+	\textbf{PrimitiveRenderer}\\
+	\lstinputlisting[caption=PrimitiveRenderer.cs]{../Simulation/Simulation_etre_vivant/Class/Renderer/PrimitiveRenderer.cs}
+		
+	
+	\subsection{MSTest}
+	\textbf{AnimalTest}\\
+	\lstinputlisting[caption=AnimalTest.cs]{../Simulation/Test/AnimalTest.cs}
+	
+	\textbf{CarnivoreTest}\\
+	\lstinputlisting[caption=CarnivoreTest.cs]{../Simulation/Test/CarnivoreTest.cs}
+	
+	\textbf{HerbivoreTest}\\
+	\lstinputlisting[caption=HerbivoreTest.cs]{../Simulation/Test/HerbivoreTest.cs}
+	
+	\textbf{LivingBeingTest}\\
+	\lstinputlisting[caption=LivingBeingTest.cs]{../Simulation/Test/LivingBeingTest.cs}
+	
+	\textbf{PlantTest}\\
+	\lstinputlisting[caption=PlantTest.cs]{../Simulation/Test/PlantTest.cs}
+	
+\end{document}

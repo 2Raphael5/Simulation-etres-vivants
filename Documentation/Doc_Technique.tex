@@ -28,8 +28,8 @@
 	%---------------------------------------------------------------------------------
 	% TITRE DU DOCUMENT
 	%---------------------------------------------------------------------------------
-	title    = {Code Source},  % Titre principal
-	subtitle = {Application 2D},                   % Sous-titre du document
+	title    = {Documentation technique},  % Titre principal
+	subtitle = {Simulation êtres vivants},                   % Sous-titre du document
 	% Domaine / module (affiché dans l'en-tête)
 	% Exemple : C#, PHP, SQL, MonoGame, TPI, etc.
 	domaine  = {MonoGame},
@@ -73,6 +73,12 @@
 %-------------------------------------------------------------------------------------
 % DÉBUT DU DOCUMENT
 %-------------------------------------------------------------------------------------
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	urlcolor=blue
+}
 
 \begin{document}
 	
@@ -327,12 +333,14 @@
 		\item Positionnement des entités: Vérifier que les entités apparraissent bien à la case en dessous de la souris.
 		\item Apparition des entités en dehors de la fenêtre: Vérifier qu'aucune entité ne pouvaient pas apparaitre en dehors de la fenêtre du programme.
 		\item Déplacement des entités à l'intérieur de la fenêtre: Vérifier que les entités ne pouvaient pas sortir de la fenêtre.
+		\item Déplacement des animaux en fonction des entité: Vérifier que les animaux se dirigent vers leurs nourriture et fuient leurs prédateurs.
+		\item Reproduction: Vérifier que les animaux de même espèces puissent se reproduirent si leurs chemin se croisent.
 	\end{enumerate}
 	
 	\subsection{Test unitaires}
 	Les test suivants ont été réaliser en utilisant MSTest:
 	\begin{enumerate}
-		\item Clone des entités: Vérification que chaque entités, quand elles sont clonés, donne biens la même entités.
+		\item Clone des entités: Vérification que chaque entités clonés, donne biens la même entités.
 		\item Mort des entités: Si la vie d'une entité atteind 0, sa propriété Pixel deviennent null.
 		\item Viellissement des animaux: Vérifier que chaque milliseconde, les animaux perdent 1 vie.
 	\end{enumerate}
@@ -350,82 +358,6 @@
 		\item Plus grande variété d'être vivant.
 		\item Sauvegarde d'une simulation dans un fichier json
 	\end{itemize}
-	\section{Code Source du projet}
-	\lstset{style=csharp}		
-	\subsection{Projet principale}
-	\textbf{Game1}\\
-	\lstinputlisting[caption=Game1.cs]{../Simulation/Simulation_etre_vivant/Game1.cs}
-	
-	\textbf{GameStateManager}\\
-	\lstinputlisting[caption=GameStateManager.cs]{../Simulation/Simulation_etre_vivant/Class/GameStateManager.cs}
-	
-	\textbf{PixelGeneric}\\
-	\lstinputlisting[caption=PixelGeneric.cs]{../Simulation/Simulation_etre_vivant/Class/PixelGeneric.cs}
-	
-	\subsubsection{Class}
-	
-	\textbf{Block}\\
-	\lstinputlisting[caption=Block.cs]{../Simulation/Simulation_etre_vivant/Class/Entite/Block.cs}
-	
-	\textbf{LivingBeing}\\
-	\lstinputlisting[caption=LivingBeing.cs]{../Simulation/Simulation_etre_vivant/Class/Entite/LivingBeing.cs}
-	
-	
-	\textbf{Plant}\\
-	\lstinputlisting[caption=Plant.cs]{../Simulation/Simulation_etre_vivant/Class/Entite/Plant.cs}
-	
-	\textbf{Animal}\\
-	\lstinputlisting[caption=Animal.cs]{../Simulation/Simulation_etre_vivant/Class/Entite/Animal.cs}
-	
-	\textbf{Carnivore}\\
-	\lstinputlisting[caption=Carnivore.cs]{../Simulation/Simulation_etre_vivant/Class/Entite/Carnivore.cs}
-	
-	\textbf{Herbivore}\\
-	\lstinputlisting[caption=Herbivore.cs]{../Simulation/Simulation_etre_vivant/Class/Entite/Herbivore.cs}
-	
-	
-		
-	\subsubsection{Input}
-	\textbf{InputAction}\\
-	\lstinputlisting[caption=InputAction.cs]{../Simulation/Simulation_etre_vivant/Class/Input/InputAction.cs}
-	
-	\textbf{InputManager}\\
-	\lstinputlisting[caption=InputManager.cs]{../Simulation/Simulation_etre_vivant/Class/Input/InputManager.cs}
-	
-	\textbf{KeyboardInputManager}\\
-	\lstinputlisting[caption=KeyboardInputManager.cs]{../Simulation/Simulation_etre_vivant/Class/Input/KeyboardInputManager.cs}
-	
-	\textbf{MouseInputManager}\\
-	\lstinputlisting[caption=MouseInputManager.cs]{../Simulation/Simulation_etre_vivant/Class/Input/MouseInputManager.cs}
-	
-	
-	\subsubsection{Menu}
-	\textbf{Hud}\\
-	\lstinputlisting[caption=Hud.cs]{../Simulation/Simulation_etre_vivant/Class/Menu/Hud.cs}
-	
-	\textbf{MainMenu}\\
-	\lstinputlisting[caption=MainMenu.cs]{../Simulation/Simulation_etre_vivant/Class/Menu/MainMenu.cs}
-	
-	
-	\subsubsection{Renderer}
-	\textbf{PrimitiveRenderer}\\
-	\lstinputlisting[caption=PrimitiveRenderer.cs]{../Simulation/Simulation_etre_vivant/Class/Renderer/PrimitiveRenderer.cs}
-		
-	
-	\subsection{MSTest}
-	\textbf{AnimalTest}\\
-	\lstinputlisting[caption=AnimalTest.cs]{../Simulation/Test/AnimalTest.cs}
-	
-	\textbf{CarnivoreTest}\\
-	\lstinputlisting[caption=CarnivoreTest.cs]{../Simulation/Test/CarnivoreTest.cs}
-	
-	\textbf{HerbivoreTest}\\
-	\lstinputlisting[caption=HerbivoreTest.cs]{../Simulation/Test/HerbivoreTest.cs}
-	
-	\textbf{LivingBeingTest}\\
-	\lstinputlisting[caption=LivingBeingTest.cs]{../Simulation/Test/LivingBeingTest.cs}
-	
-	\textbf{PlantTest}\\
-	\lstinputlisting[caption=PlantTest.cs]{../Simulation/Test/PlantTest.cs}
+	Vous pouvez retrouver le lien du projet ici: \href{https://github.com/2Raphael5/Simulation-etres-vivants}{Projet} (https://github.com/2Raphael5/Simulation-etres-vivants)		
 	
 \end{document}
