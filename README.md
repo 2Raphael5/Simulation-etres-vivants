@@ -9,16 +9,16 @@ Ce projet permet de simuler le cycle de vie d'espèces animals ainsi que la cha�
 * .NET 9.0
 
 ## Installation
-* Télécharger le projet
-* À l’aide d'un outil adapté (Visual Studio, VSCode, etc.), ouvrez le projet.
-* Exécuter celui-ci
+1. Télécharger le projet
+2. À l’aide d'un outil adapté (Visual Studio, VSCode, etc.), ouvrez le projet.
+3. Exécuter celui-ci
 
 ## Commandes
-Touches ↑ et ↓: Sélectionner une option du menu.
-Touche Enter: Confirmer l'option.
-Touches ← et →: Changer l'élément à poser.
-Touches Q: Accélérer la croissance ainsi que les mouvements des animaux
-Clique gauche: Poser un élément dans l'espace de simulation
+- Touches ↑ et ↓: Sélectionner une option du menu.
+- Touche Enter: Confirmer l'option.
+- Touches ← et →: Changer l'élément à poser.
+- Touches Q: Accélérer la croissance ainsi que les mouvements des animaux
+- Clique gauche: Poser un élément dans l'espace de simulation
 
 ## Architecture du projet
     Simulation-etres-vivants
